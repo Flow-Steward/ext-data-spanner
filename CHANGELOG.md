@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.15 - 2026-11-30
+
+- Update the linked SPIFFE Go module to v2.10.0 and refresh its transitive module requirements.
+- Rebuild both Linux targets from the updated Go module lock.
+
 ## 1.3.14 - 2026-11-26
 
 - Use the upstream Gorilla WebSocket masking fix for GHSA-w67g-5rqw-f597.
