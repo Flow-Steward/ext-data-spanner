@@ -1,9 +1,9 @@
 Flow Steward Toolbox Dataset Connector
 Copyright 2026 Flow Steward contributors
 
-This extension packages MCP Toolbox for Databases 1.18.0 from
+This extension packages MCP Toolbox for Databases 1.19.0 from
 https://github.com/googleapis/mcp-toolbox at commit
-24762d91babd43d91afc3daeeece1cb446266c54.
+e396fc7d4787ac3aaa9b369764d91e4f9241ba9e.
 
 MCP Toolbox for Databases is Copyright 2024 Google LLC and is licensed under
 the Apache License, Version 2.0. The complete license text is included in
@@ -13,7 +13,7 @@ artifact. Flow Steward applies the checked-in patch
 scripts/patches/0001-flowsteward-driver-bound-query-params.patch so saved-query
 values reach native RunSQL driver parameters without SQL interpolation. The
 reproducible Docker build verifies the pinned commit, checks and applies the
-patch and the module-only security baseline in
+patch and the dependency baseline in
 scripts/patches/0002-go-security-baseline.patch, runs the affected Go tests,
 excludes Oracle, and builds both portable
 Linux targets. Build tools and checksums are recorded in THIRD_PARTY.yml and
