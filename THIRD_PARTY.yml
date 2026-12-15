@@ -1,7 +1,7 @@
 name: MCP Toolbox for Databases
-version: 1.19.0
-tag: v1.19.0
-commit: e396fc7d4787ac3aaa9b369764d91e4f9241ba9e
+version: 1.20.0
+tag: v1.20.0
+commit: a06773c5df4df550eec0bc52e43f3d336a70c5b5
 source_url: https://github.com/googleapis/mcp-toolbox
 license: Apache-2.0
 build:
@@ -11,7 +11,7 @@ build:
   compiler_installer: scripts/install-go-toolchain.sh
   compiler_sources: scripts/go-toolchain-sources.json
   compiler_selected_sdk: scripts/go-toolchain-selected.json
-  go_version: 1.27.4
+  go_version: 1.27.5
   targets:
   - linux-amd64
   - linux-arm64
@@ -32,12 +32,12 @@ build:
   - path: scripts/patches/0002-go-security-baseline.patch
     purpose: Apply reviewed module security floors while preserving pinned Toolbox source and native SQL controls.
   - path: scripts/patches/0003-approved-prebuilt-profiles.patch
-    purpose: Freeze approved prebuilt YAML from v1.3.0 while preserving v1.19.0 implementation identity.
+    purpose: Freeze approved prebuilt YAML from v1.3.0 while preserving v1.20.0 implementation identity.
   patched_dependencies:
-    cel.dev/expr: v0.26.0
+    cel.dev/expr: v0.27.0
     cloud.google.com/go/alloydb: v1.33.1
     cloud.google.com/go/alloydbconn: v1.20.0
-    cloud.google.com/go/auth: v0.24.5
+    cloud.google.com/go/auth: v0.24.7
     cloud.google.com/go/auth/oauth2adapt: v0.3.1
     cloud.google.com/go/bigquery: v1.86.4
     cloud.google.com/go/cloudsqlconn: v1.27.2
@@ -48,7 +48,7 @@ build:
     cloud.google.com/go/longrunning: v1.5.0
     cloud.google.com/go/monitoring: v1.32.1
     cloud.google.com/go/spanner: v1.96.2
-    cloud.google.com/go/sql: v0.7.0
+    cloud.google.com/go/sql: v0.8.0
     cloud.google.com/go/trace: v1.18.1
     github.com/Azure/azure-sdk-for-go/sdk/azcore: v1.24.0
     github.com/Azure/azure-sdk-for-go/sdk/internal: v1.13.0
@@ -59,7 +59,7 @@ build:
     github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric: v0.63.0
     github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/trace: v1.39.0
     github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping: v0.63.0
-    github.com/MicahParks/jwkset: v0.12.0
+    github.com/MicahParks/jwkset: v0.13.0
     github.com/MicahParks/keyfunc/v3: v3.9.2
     github.com/ajg/form: v1.9.0
     github.com/andybalholm/brotli: v1.3.0
@@ -134,16 +134,17 @@ build:
     go.opentelemetry.io/otel/sdk: v1.48.0
     go.opentelemetry.io/otel/sdk/metric: v1.48.0
     go.opentelemetry.io/otel/trace: v1.48.0
-    go.opentelemetry.io/proto/otlp: v1.11.1
+    go.opentelemetry.io/proto/otlp: v1.12.0
+    go.opentelemetry.io/proto/slim/otlp: v1.12.0
     go.uber.org/atomic: v1.12.0
     go.yaml.in/yaml/v3: v3.0.6
-    golang.org/x/crypto: v0.60.0
-    golang.org/x/mod: v0.43.0
-    golang.org/x/net: v0.63.0
+    golang.org/x/crypto: v0.61.0
+    golang.org/x/mod: v0.44.0
+    golang.org/x/net: v0.65.0
     golang.org/x/oauth2: v0.38.0
-    golang.org/x/sys: v0.50.0
-    golang.org/x/text: v0.44.0
+    golang.org/x/sys: v0.51.0
+    golang.org/x/text: v0.45.0
     golang.org/x/time: v0.16.0
-    google.golang.org/api: v0.317.0
-    google.golang.org/genai: v1.80.0
-    google.golang.org/grpc: v1.85.0
+    google.golang.org/api: v0.319.0
+    google.golang.org/genai: v1.82.0
+    google.golang.org/grpc: v1.86.0

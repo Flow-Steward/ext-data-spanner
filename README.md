@@ -1,6 +1,6 @@
 # Spanner for Flow Steward
 
-Flow Steward extension `flowsteward.data-connector-mcp-toolbox-spanner`, version **1.3.19**.
+Flow Steward extension `flowsteward.data-connector-mcp-toolbox-spanner`, version **1.3.20**.
 
 Connect Spanner to Flow Steward for saved SQL datasets and workflow data changes. Choose the GoogleSQL or PostgreSQL profile to match the database dialect. Dataset operations test the connection, inspect typed schemas, validate queries against selected tables and columns, preview results, execute saved SQL and infer output schemas. Reads use the read-only path and return at most 100 rows and 480 KiB of inline output.
 
@@ -40,7 +40,7 @@ The visible name is Spanner. The legacy extension ID `flowsteward.data-connector
 
 ## Technical implementation and packaging
 
-Google MCP Toolbox is implementation tooling, pinned to tag `v1.19.0`, commit `e396fc7d4787ac3aaa9b369764d91e4f9241ba9e`. Its fixed native build registers only this repository's Spanner interfaces. Installation and runtime download no drivers. Native binaries are rebuilt for this release.
+Google MCP Toolbox is implementation tooling, pinned to tag `v1.20.0`, commit `a06773c5df4df550eec0bc52e43f3d336a70c5b5`. Its fixed native build registers only this repository's Spanner interfaces. Installation and runtime download no drivers. Native binaries are rebuilt for this release.
 
 To package the existing verified binaries:
 
@@ -55,16 +55,16 @@ python3 scripts/package_extension.py --runtime-target linux-arm64
 
 Manifest isolation checks cover friendly names, database-specific fields, credential separation and the exact shipped SQL profiles. Contract tests cover scope/ref checks, parameter separation, test-mode suppression, output bounds and unknown write outcomes. No live Spanner credentials were supplied; compile and contract evidence does not establish a successful authenticated database connection.
 
-Native payloads are rebuilt with pinned Go 1.27.4 and the reviewed module security baseline. Per-target toolchain, linked modules, size and SHA-256 are recorded in `toolbox-provenance.json`; static packaged checks reject stale native dependencies.
+Native payloads are rebuilt with pinned Go 1.27.5 and the reviewed module security baseline. Per-target toolchain, linked modules, size and SHA-256 are recorded in `toolbox-provenance.json`; static packaged checks reject stale native dependencies.
 
 The native build freezes the previously approved prebuilt YAML from Toolbox v1.3.0
 using `0003-approved-prebuilt-profiles.patch`; the implementation source and recorded
-version remain Toolbox v1.19.0. Unused source, tool, prompt and resource registrations
+version remain Toolbox v1.20.0. Unused source, tool, prompt and resource registrations
 are removed. Managed stdio launches use `--disable-version-check`.
 
 The pinned Go 1.27.3 image supplies only the bootstrap operating environment.
 Before any Go command, the build installs the checksum-verified official Go
-1.27.4 SDK recorded in `scripts/go-toolchain-sources.json`; provenance records
+1.27.5 SDK recorded in `scripts/go-toolchain-sources.json`; provenance records
 the installer, selected SDK, and actual compiler embedded in each payload.
 
 ## Automated releases
@@ -74,19 +74,19 @@ pinned shared GitHub Actions workflow using `.github/release-config.json` to tes
 package both Linux runtime targets, and publish the release assets automatically.
 Manual ZIP uploads are not part of the release process.
 
-After merging the version **1.3.19** update into `main`, create and push its tag:
+After merging the version **1.3.20** update into `main`, create and push its tag:
 
 ```sh
 git switch main
 git pull --ff-only
-git tag -a v1.3.19 -m "Release v1.3.19"
-git push origin v1.3.19
+git tag -a v1.3.20 -m "Release v1.3.20"
+git push origin v1.3.20
 ```
 
 To rerun the workflow for an existing tag without moving it:
 
 ```sh
-gh workflow run release.yml --ref main -f tag=v1.3.19
+gh workflow run release.yml --ref main -f tag=v1.3.20
 ```
 
 The manifest remains the source for release identity and catalog descriptions.
