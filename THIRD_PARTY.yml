@@ -1,7 +1,7 @@
 name: MCP Toolbox for Databases
-version: 1.20.0
-tag: v1.20.0
-commit: a06773c5df4df550eec0bc52e43f3d336a70c5b5
+version: 1.21.0
+tag: v1.21.0
+commit: 546b0a379687e9128fd5016205992b290969e7cf
 source_url: https://github.com/googleapis/mcp-toolbox
 license: Apache-2.0
 build:
@@ -32,7 +32,7 @@ build:
   - path: scripts/patches/0002-go-security-baseline.patch
     purpose: Apply reviewed module security floors while preserving pinned Toolbox source and native SQL controls.
   - path: scripts/patches/0003-approved-prebuilt-profiles.patch
-    purpose: Freeze approved prebuilt YAML from v1.3.0 while preserving v1.20.0 implementation identity.
+    purpose: Freeze approved prebuilt YAML from v1.3.0 while preserving v1.21.0 implementation identity.
   patched_dependencies:
     cel.dev/expr: v0.27.0
     cloud.google.com/go/alloydb: v1.33.1
@@ -84,7 +84,7 @@ build:
     github.com/aws/aws-sdk-go-v2/service/ssooidc: v1.44.5
     github.com/aws/aws-sdk-go-v2/service/sts: v1.52.0
     github.com/aws/smithy-go: v1.28.9
-    github.com/gabriel-vasile/mimetype: v1.4.16
+    github.com/gabriel-vasile/mimetype: v1.4.17
     github.com/go-chi/chi/v5: v5.5.0
     github.com/go-chi/httplog/v3: v3.5.0
     github.com/go-faster/errors: v0.8.0
@@ -100,7 +100,7 @@ build:
     github.com/googleapis/enterprise-certificate-proxy: v0.3.26
     github.com/googleapis/gax-go/v2: v2.27.1
     github.com/gorilla/websocket: v1.5.4-0.20240701034025-d67f41855da4
-    github.com/grpc-ecosystem/grpc-gateway/v2: v2.34.0
+    github.com/grpc-ecosystem/grpc-gateway/v2: v2.35.0
     github.com/jackc/pgx/v5: v5.13.1-0.20261201022349-91e614867db0
     github.com/jackc/puddle/v2: v2.2.4
     github.com/klauspost/compress: v1.20.5
@@ -146,5 +146,5 @@ build:
     golang.org/x/text: v0.45.0
     golang.org/x/time: v0.16.0
     google.golang.org/api: v0.319.0
-    google.golang.org/genai: v1.83.0
+    google.golang.org/genai: v1.85.0
     google.golang.org/grpc: v1.86.0

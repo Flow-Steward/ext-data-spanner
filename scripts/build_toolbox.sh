@@ -5,8 +5,8 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 test "$#" = 0 || { echo "This build accepts no database selector" >&2; exit 2; }
 VARIANT=spanner
-TOOLBOX_TAG=v1.20.0
-TOOLBOX_COMMIT=a06773c5df4df550eec0bc52e43f3d336a70c5b5
+TOOLBOX_TAG=v1.21.0
+TOOLBOX_COMMIT=546b0a379687e9128fd5016205992b290969e7cf
 BOOTSTRAP_IMAGE=golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0
 DEPENDENCY_PATCH=scripts/patches/0002-go-security-baseline.patch
 PATCH=scripts/patches/0001-flowsteward-driver-bound-query-params.patch
@@ -89,7 +89,7 @@ docker run --rm --cpus=2 --memory=4g \
     for package in $(cat /tmp/packages); do
       go test -p 1 "./${package#github.com/googleapis/mcp-toolbox/}"
     done
-    export SOURCE_DATE_EPOCH=1796965535
+    export SOURCE_DATE_EPOCH=1797561391
     for target in linux-amd64 linux-arm64; do
       arch=${target#linux-}
       mkdir -p "/out/bin/$target"
